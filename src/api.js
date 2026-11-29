@@ -37,19 +37,13 @@ async function call(path, { method = 'GET', headers = {}, body } = {}) {
 export const devToken = (userId) => call('/dev/token', { method: 'POST', body: { user_id: userId } }).then((r) => r.data);
 export const me = () => call(`${BASE}/me`).then((r) => r.data);
 
-export function listCases({ status, tier, assignee, q, aiLevel, qaOutcome, page = 0, size = 20 }) {
+/** All payments and where they stand: { items, total, counts: { ALL, AUTO_RELEASED, AI_RELEASED, PENDING_L3, L3_RELEASED, ... } }. */
+export function listPayments({ category, q, page = 0, size = 20 }) {
   const p = new URLSearchParams({ page, size });
-  if (aiLevel) p.set('ai_level', aiLevel);
-  if (qaOutcome) p.set('qa_outcome', qaOutcome);
-  if (status) p.set('status', status);
-  if (tier) p.set('tier', tier);
-  if (assignee) p.set('assignee', assignee);
+  if (category) p.set('category', category);
   if (q) p.set('q', q);
-  return call(`${BASE}/cases?${p}`).then((r) => r.data);
+  return call(`${BASE}/payments?${p}`).then((r) => r.data);
 }
-
-/** Payments the AI released, counted by AI level and validation outcome: { total, by_level: { L1, L2 } } each { all, pending, confirmed, escalated }. */
-export const aiClearedSummary = () => call(`${BASE}/ai-cleared/summary`).then((r) => r.data);
 
 /** Returns { data, etag } - keep the etag, it goes back as If-Match when deciding. */
 export const getCase = (id) => call(`${BASE}/cases/${id}`);

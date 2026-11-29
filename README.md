@@ -5,8 +5,7 @@ React (Vite) desk for the L3 sanctions officer. It only calls `sanction-review-s
 | Screen | What it does | Service call |
 |---|---|---|
 | Sign in | Pick a seeded reviewer (alice, bob, viewer1, analyst1) or paste a JWT | `POST /dev/token`, `GET /me` |
-| Queue | Filter by status / tier / AI level / validation / mine, search, page, click a row | `GET /cases` |
-| AI-cleared strip | Counts of payments the AI released: in total, need validation, AI was right, AI was wrong, by L1 / L2 (click a count to filter) | `GET /ai-cleared/summary` |
+| Payments | Tabs with counts: All, Auto Released, AI Released, Pending L3 Approval, L3 Approval Released; search; click a row that has a case | `GET /payments` |
 | Case | Payment, reasons, hits, AI case pack, cited clauses, draft RFI, timeline | `GET /cases/{id}` (keeps the `ETag`) |
 | Claim / Release | Take the case or give it back | `POST .../claim`, `POST .../release-claim` |
 | Decision | RELEASE / REJECT / BLOCK / REQUEST_INFO (QA cases: QA_CONFIRM / QA_ESCALATE), then follows the answer | `POST .../decisions`, `GET .../decisions/{id}` |
