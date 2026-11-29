@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import * as api from './api.js';
 import Login from './Login.jsx';
-import Queue from './Queue.jsx';
+import Payments from './Payments.jsx';
 import CaseView from './CaseView.jsx';
 
 const SESSION_KEY = 'review-token';
@@ -9,6 +9,9 @@ const SESSION_KEY = 'review-token';
 export default function App() {
   const [user, setUser] = useState(null);            // { user_id, roles }
   const [caseId, setCaseId] = useState(null);
+  // kept here so that coming back from a case shows the same tab, page and search
+  const [view, setView] = useState({ category: '', page: 0, search: '' });
+  const changeView = useCallback((patch) => setView((v) => ({ ...v, ...patch })), []);
   const [tick, setTick] = useState(0);               // bumped by the live stream: screens reload when it changes
   const [lastEvent, setLastEvent] = useState(null);
   const [live, setLive] = useState(false);
@@ -63,7 +66,7 @@ export default function App() {
       <main>
         {caseId
           ? <CaseView caseId={caseId} user={user} canDecide={canDecide} tick={tick} onBack={() => setCaseId(null)} />
-          : <Queue user={user} tick={tick} onOpen={setCaseId} />}
+          : <Payments view={view} onView={changeView} tick={tick} onOpen={setCaseId} />}
       </main>
     </div>
   );

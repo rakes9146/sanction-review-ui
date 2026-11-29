@@ -69,18 +69,17 @@ blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--brand); 
 .login select { width: 100%; }
 @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } main { padding: 14px; } }
 
-/* AI-cleared monitoring */
-.strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
-.strip .stat { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-.strip .stat b { font-size: 16px; margin-right: 4px; }
-.strip .stat.warn { border-color: var(--brand); }
-.strip .stat.ok { border-color: var(--ok); }
-.strip .stat.bad { border-color: var(--bad); }
-.linklike { background: transparent; border: 0; padding: 0 6px; color: var(--brand); cursor: pointer; text-decoration: underline; }
-.pill.val.pending { background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--brand); }
-.pill.val.confirmed { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
-.pill.val.escalated { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
-.card.cleared { margin-bottom: 14px; }
-.card.cleared.pending { border-left: 4px solid var(--brand); }
-.card.cleared.confirmed { border-left: 4px solid var(--ok); }
-.card.cleared.escalated { border-left: 4px solid var(--bad); }
+/* payment list */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs .tab { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+.tabs .tab b { margin-left: 4px; }
+.tabs .tab.on { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); }
+.cases tr.plain { cursor: default; }
+.pill.state.auto_released, .pill.state.l3_released { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.pill.state.ai_released { background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--brand); }
+.pill.state.pending_l3, .pill.state.rejected_or_blocked { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+
+.card.explanation { margin-bottom: 14px; }
+.card.highlight { border: 2px solid var(--brand); background: color-mix(in srgb, var(--brand) 5%, transparent); }
+.explain { font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+.explain h4 { margin: 4px 0 2px; font-size: 12px; letter-spacing: .04em; color: var(--brand); }

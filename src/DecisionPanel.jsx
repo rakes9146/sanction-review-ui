@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as api from './api.js';
 
 const L3 = ['RELEASE', 'REJECT', 'BLOCK', 'REQUEST_INFO'];
-const QA = ['QA_CONFIRM', 'QA_ESCALATE'];
-const LABELS = { QA_CONFIRM: 'The AI clear was correct', QA_ESCALATE: 'The AI was wrong' };
-const label = (o) => LABELS[o] || o.replace('_', ' ');
+const label = (o) => o.replace('_', ' ');
 const TERMINAL = ['APPLIED', 'NOT_APPLIED', 'NO_RESPONSE'];
 
 const STEPS = {
@@ -25,7 +23,7 @@ const REASONS = {
 };
 
 export default function DecisionPanel({ c, etag, user, onChanged }) {
-  const options = c.tier === 'QA' ? QA : L3;
+  const options = L3;
   const mine = c.claimed_by === user.user_id;
   const ready = c.status === 'CLAIMED' && mine;
 
