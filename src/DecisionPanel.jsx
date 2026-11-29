@@ -3,6 +3,8 @@ import * as api from './api.js';
 
 const L3 = ['RELEASE', 'REJECT', 'BLOCK', 'REQUEST_INFO'];
 const QA = ['QA_CONFIRM', 'QA_ESCALATE'];
+const LABELS = { QA_CONFIRM: 'The AI clear was correct', QA_ESCALATE: 'The AI was wrong' };
+const label = (o) => LABELS[o] || o.replace('_', ' ');
 const TERMINAL = ['APPLIED', 'NOT_APPLIED', 'NO_RESPONSE'];
 
 const STEPS = {
@@ -85,7 +87,7 @@ export default function DecisionPanel({ c, etag, user, onChanged }) {
             {options.map((o) => (
               <label key={o} className={`choice ${o.toLowerCase()} ${decision === o ? 'on' : ''}`}>
                 <input type="radio" name="decision" checked={decision === o} onChange={() => setDecision(o)} />
-                {o.replace('_', ' ')}
+                {label(o)}
               </label>
             ))}
           </div>
@@ -98,7 +100,7 @@ export default function DecisionPanel({ c, etag, user, onChanged }) {
             </label>
           )}
           {error && <p className="error">{error}</p>}
-          <button disabled={busy || !reasonOk || !rfiOk}>{busy ? 'Sending...' : `Submit ${decision.replace('_', ' ')}`}</button>
+          <button disabled={busy || !reasonOk || !rfiOk}>{busy ? 'Sending...' : `Submit: ${label(decision)}`}</button>
         </>
       )}
 

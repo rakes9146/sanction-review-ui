@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import * as api from './api.js';
-import { money, dateTime, StatusBadge } from './format.jsx';
+import { money, dateTime, StatusBadge, ValidationPill, tierText } from './format.jsx';
 import DecisionPanel from './DecisionPanel.jsx';
 
 export default function CaseView({ caseId, user, canDecide, tick, onBack }) {
@@ -55,6 +55,18 @@ export default function CaseView({ caseId, user, canDecide, tick, onBack }) {
       {!canDecide && <p className="muted">Read-only: your role cannot claim or decide.</p>}
       {c.status === 'CLAIMED' && !mine && <p className="muted">Claimed by {c.claimed_by}.</p>}
 
+      {c.tier === 'QA' && (
+        <div className={`card cleared ${(c.qa_outcome || 'pending').toLowerCase()}`}>
+          <h3>Released by the AI{c.ai_level && ` (level ${c.ai_level})`} <ValidationPill c={c} /></h3>
+          <p>
+            {c.ai_level === 'L1' ? 'The AI cleared this payment on the score alone, without the L2 reasoning pass. '
+              : c.ai_level === 'L2' ? 'The AI cleared this payment after the L2 reasoning pass. ' : 'The AI cleared this payment. '}
+            The payment is already released. Check that the AI was right and record your finding.
+          </p>
+          {c.qa_outcome && <p className="muted small">Validated by {c.validated_by} on {dateTime(c.validated_at)}.</p>}
+        </div>
+      )}
+
       <div className="grid">
         <div className="card">
           <h3>Payment</h3>
@@ -64,7 +76,7 @@ export default function CaseView({ caseId, user, canDecide, tick, onBack }) {
             <dt>Creditor</dt><dd>{c.parties?.creditor}</dd>
             <dt>Payment id</dt><dd className="mono">{c.payment_id}</dd>
             <dt>Version</dt><dd>{c.payment_version}</dd>
-            <dt>Tier</dt><dd>{c.tier}</dd>
+            <dt>Tier</dt><dd>{tierText(c)}</dd>
             <dt>Due</dt><dd>{dateTime(c.due_at)}</dd>
             <dt>Screening</dt><dd>{c.screening_outcome || '-'}{c.alert_score != null && ` (score ${c.alert_score})`}</dd>
             <dt>Floors</dt><dd>{(c.floors || []).join(', ') || '-'}</dd>
