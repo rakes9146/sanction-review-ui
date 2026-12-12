@@ -4,6 +4,7 @@ import { money, dateTime } from './format.jsx';
 
 const PAGE_SIZE = 15;
 const REFRESH_MS = 10000;
+const MAX_REFERENCES = 3;
 
 const TABS = [
   ['', 'All'],
@@ -63,7 +64,7 @@ export default function Payments({ view, onView, tick, onOpen }) {
       <div className="bar">
         <h2>Payments</h2>
         <span className="spacer" />
-        <input type="text" className="search" aria-label="Search payments" placeholder="Search reference, party or payment id"
+        <input type="text" className="search" aria-label="Search payments" placeholder="Search reference, party, payment id or OFAC / UN number"
                value={search} onChange={(e) => onView({ search: e.target.value })} maxLength={100} />
       </div>
 
@@ -88,7 +89,13 @@ export default function Payments({ view, onView, tick, onOpen }) {
             {result.items.map((p) => (
               <tr key={p.payment_id} onClick={() => p.case_id && onOpen(p.case_id)} className={p.case_id ? '' : 'plain'}
                   title={p.case_id ? 'Open the details' : 'Released by screening: nothing matched'}>
-                <td><strong>{p.txn_ref || p.payment_id}</strong><div className="muted small">{p.format}</div></td>
+                <td><strong>{p.txn_ref || p.payment_id}</strong><div className="muted small">{p.format}</div>
+                  {p.list_references?.length > 0 && (
+                    <div>{p.list_references.slice(0, MAX_REFERENCES).map((r) => <span key={r} className="pill listref">{r}</span>)}
+                      {p.list_references.length > MAX_REFERENCES && <span className="muted small">+{p.list_references.length - MAX_REFERENCES}</span>}
+                    </div>
+                  )}
+                </td>
                 <td>{p.parties?.debtor || '-'}{p.parties?.creditor && <div className="muted small">to {p.parties.creditor}</div>}</td>
                 <td className="num">{money(p.amount)}</td>
                 <td><span className={`pill state ${p.category.toLowerCase()}`}>{STATUS[p.category] || p.category}</span></td>
