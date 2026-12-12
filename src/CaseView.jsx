@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import * as api from './api.js';
-import { money, dateTime, StatusBadge } from './format.jsx';
+import { money, dateTime, StatusBadge, Hit } from './format.jsx';
 import DecisionPanel from './DecisionPanel.jsx';
 
 /** The explanation is plain text: lines in capitals are section headings. */
@@ -101,9 +101,7 @@ export default function CaseView({ caseId, user, canDecide, tick, onBack }) {
             </>
           )}
           {(c.hits || []).length === 0 && <p className="muted">No hits.</p>}
-          <ul>{(c.hits || []).map((h, i) => (
-            <li key={i}><strong>{h.matched_text}</strong> <span className="muted">rule {h.rule_id}, field {h.field_path}, entry {h.watchlist_entry_id}</span></li>
-          ))}</ul>
+          <ul>{(c.hits || []).map((h, i) => <Hit key={i} hit={h} />)}</ul>
         </div>
 
         {!cleared && hasPack && (
